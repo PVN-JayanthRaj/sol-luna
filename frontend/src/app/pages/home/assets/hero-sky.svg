@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <radialGradient id="h1" cx="72%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#E5B95C" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#3E5AA9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F1426" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#h1)"/>
+  <g transform="translate(900, 290)" stroke="#E5B95C">
+    <circle r="240" stroke-width="1" stroke-opacity="0.22"/>
+    <circle r="195" stroke-width="1" stroke-dasharray="3 9" stroke-opacity="0.28"/>
+    <circle r="145" stroke-width="1.2" stroke-opacity="0.32"/>
+    <circle r="90" stroke-width="1" stroke-opacity="0.28"/>
+    <circle r="44" stroke-width="1.2" stroke-opacity="0.4"/>
+    <line x1="-260" y1="0" x2="260" y2="0" stroke-width="0.8" stroke-opacity="0.16"/>
+    <line x1="0" y1="-260" x2="0" y2="260" stroke-width="0.8" stroke-opacity="0.16"/>
+    <line x1="-185" y1="-185" x2="185" y2="185" stroke-width="0.8" stroke-opacity="0.12"/>
+    <line x1="185" y1="-185" x2="-185" y2="185" stroke-width="0.8" stroke-opacity="0.12"/>
+    <polygon points="0,-145 145,0 0,145 -145,0" stroke-width="1" stroke-opacity="0.28"/>
+    <circle cx="0" cy="-195" r="5" fill="#F4D58D" stroke="none"/>
+    <circle cx="145" cy="0" r="4" fill="#9FC4F8" stroke="none"/>
+    <circle cx="-110" cy="95" r="4.5" fill="#F4D58D" stroke="none"/>
+    <circle cx="65" cy="128" r="3.5" fill="#FFFFFF" stroke="none" opacity="0.8"/>
+  </g>
+  <g fill="#F8E9C2">
+    <circle cx="120" cy="95" r="1.5" opacity="0.5"/>
+    <circle cx="290" cy="60" r="1.8" opacity="0.4"/>
+    <circle cx="480" cy="130" r="1.4" opacity="0.5"/>
+    <circle cx="610" cy="70" r="2" opacity="0.35"/>
+    <circle cx="160" cy="480" r="1.6" opacity="0.4"/>
+    <circle cx="420" cy="510" r="1.4" opacity="0.45"/>
+    <circle cx="1090" cy="120" r="1.8" opacity="0.55"/>
+    <circle cx="1130" cy="460" r="1.5" opacity="0.45"/>
+  </g>
+</svg>
