@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" fill="none">
+  <rect width="360" height="192" fill="#d6c39f"/>
+  <g stroke="#4e5239" fill="none">
+    <rect x="10" y="10" width="340" height="172" stroke-opacity=".55" stroke-width=".7"/>
+    <path d="M21 96h318M180 16v160" stroke-dasharray="2 4" stroke-opacity=".5"/>
+    <g transform="translate(180 96)">
+      <rect x="-58" y="-58" width="116" height="116" stroke-width="1"/>
+      <polygon points="0,-58 58,0 0,58 -58,0" stroke-width=".9"/>
+      <line x1="-58" y1="-58" x2="58" y2="58" stroke-width=".7"/>
+      <line x1="58" y1="-58" x2="-58" y2="58" stroke-width=".7"/>
+      <circle r="3" fill="#4e5239"/>
+    </g>
+  </g>
+  <g fill="#4e5239" font-family="Georgia, serif" font-size="8" text-anchor="middle">
+    <text x="180" y="64">I</text>
+    <text x="148" y="99">IV</text>
+    <text x="180" y="133">VII</text>
+    <text x="212" y="99">X</text>
+  </g>
+  <g fill="#4e5239">
+    <path transform="translate(47 53) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(306 55) scale(1.0)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(65 143) scale(1.0)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(291 142) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+  </g>
+</svg>

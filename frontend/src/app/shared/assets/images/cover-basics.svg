@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" fill="none">
+  <defs>
+    <pattern id="h2" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 3 3 0" stroke="#28382f" stroke-width=".7"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="192" fill="#28382f"/>
+  <g stroke="#e1cd9e" fill="none">
+    <rect x="10" y="10" width="340" height="172" stroke-opacity=".55" stroke-width=".7"/>
+    <path d="M21 96h318M180 16v160" stroke-dasharray="2 4" stroke-opacity=".6"/>
+    <ellipse cx="180" cy="96" rx="137" ry="33" transform="rotate(-12 180 96)" stroke-opacity=".55"/>
+    <circle cx="180" cy="96" r="59" stroke-dasharray="1 4"/>
+    <circle cx="180" cy="96" r="43"/>
+    <path d="M190 55a42 42 0 1 0 0 82 45 45 0 0 1 0-82Z" fill="#e1cd9e"/>
+    <path d="M190 55a42 42 0 1 0 0 82 45 45 0 0 1 0-82Z" fill="url(#h2)"/>
+  </g>
+  <g fill="#e1cd9e">
+    <path transform="translate(47 53) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(306 55) scale(1.0)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(65 143) scale(1.0)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+    <path transform="translate(291 142) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+  </g>
+</svg>

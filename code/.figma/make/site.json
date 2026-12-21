@@ -1,0 +1,10 @@
+{
+  "description": "Explore astrology articles, horoscopes, and celestial insights for guidance and inspiration in everyday life.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
