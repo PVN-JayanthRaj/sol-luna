@@ -24,6 +24,22 @@ interface ZodiacSign {
   prompt: string;
 }
 
+interface Planet {
+  symbol: string;
+  name: string;
+  vedicName: string;
+  domain: string;
+  prompt: string;
+}
+
+interface CelestialDialogItem {
+  eyebrow: string;
+  symbol: string;
+  name: string;
+  meta: string;
+  prompt: string;
+}
+
 const ZODIAC_SIGNS: ZodiacSign[] = [
   { symbol: '♈', name: 'Aries', dates: 'Mar 21 – Apr 19', element: 'Fire', modality: 'Cardinal', prompt: 'Notice what you are eager to begin. What would a small, brave first step look like?' },
   { symbol: '♉', name: 'Taurus', dates: 'Apr 20 – May 20', element: 'Earth', modality: 'Fixed', prompt: 'Make time for something that grounds you. What feels worth tending slowly?' },
@@ -37,6 +53,18 @@ const ZODIAC_SIGNS: ZodiacSign[] = [
   { symbol: '♑', name: 'Capricorn', dates: 'Dec 22 – Jan 19', element: 'Earth', modality: 'Cardinal', prompt: 'Look back on a goal you have made progress toward. How could you make the next step sustainable?' },
   { symbol: '♒', name: 'Aquarius', dates: 'Jan 20 – Feb 18', element: 'Air', modality: 'Fixed', prompt: 'Share an unusual idea with someone you trust. What could you learn by trying it together?' },
   { symbol: '♓', name: 'Pisces', dates: 'Feb 19 – Mar 20', element: 'Water', modality: 'Mutable', prompt: 'Leave a little unstructured time today. What shows up when you are not asking yourself to be productive?' },
+];
+
+const PLANETS: Planet[] = [
+  { symbol: '☉', name: 'Sun', vedicName: 'Surya', domain: 'Vitality & Purpose', prompt: 'Where do you feel most energized and unmistakably yourself? What deserves your steady, warm attention today?' },
+  { symbol: '☽', name: 'Moon', vedicName: 'Chandra', domain: 'Mind & Emotion', prompt: 'Check in with your emotional tide without judging it. What would help your nervous system feel nourished right now?' },
+  { symbol: '☿', name: 'Mercury', vedicName: 'Budha', domain: 'Intellect & Speech', prompt: 'Notice the stories your mind is repeating. Is there a conversation or idea that needs clearer, gentler words?' },
+  { symbol: '♀', name: 'Venus', vedicName: 'Shukra', domain: 'Love & Harmony', prompt: 'What brings quiet beauty or ease into your day? How can you share appreciation with someone—or yourself?' },
+  { symbol: '♂', name: 'Mars', vedicName: 'Mangala', domain: 'Drive & Courage', prompt: 'Where is your energy asking for clear direction? Choose one honest action rather than scattering your effort.' },
+  { symbol: '♃', name: 'Jupiter', vedicName: 'Guru', domain: 'Wisdom & Growth', prompt: 'What teacher, book, or perspective is widening your horizon? Where can you offer generosity without overextending?' },
+  { symbol: '♄', name: 'Saturn', vedicName: 'Shani', domain: 'Discipline & Time', prompt: 'Which slow, unglamorous commitment is quietly building your foundation? What boundary would protect your focus?' },
+  { symbol: '☊', name: 'Rahu', vedicName: 'North Node', domain: 'Desire & Horizon', prompt: 'Where are you feeling pulled toward unfamiliar territory? Notice the difference between curiosity and restlessness.' },
+  { symbol: '☋', name: 'Ketu', vedicName: 'South Node', domain: 'Release & Insight', prompt: 'What habit or attachment have you already outgrown? What opens up when you let it fall away quietly?' },
 ];
 
 @Component({
@@ -99,6 +127,30 @@ const ZODIAC_SIGNS: ZodiacSign[] = [
             >
               <span class="zodiac-circle" aria-hidden="true">{{ sign.symbol + '\uFE0E' }}</span>
               <span class="zodiac-name">{{ sign.name }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- THE NINE PLANETS (Under Zodiac Strip) -->
+    <section id="planets" aria-labelledby="planets-title" class="zodiac-section">
+      <div class="container">
+        <div class="zodiac-head">
+          <p class="eyebrow">The nava grahas</p>
+          <h2 id="planets-title">Meet the planets</h2>
+        </div>
+
+        <div class="planets-grid">
+          @for (planet of planets; track planet.name) {
+            <button
+              type="button"
+              class="zodiac-btn"
+              aria-haspopup="dialog"
+              (click)="openPlanet(planet)"
+            >
+              <span class="zodiac-circle" aria-hidden="true">{{ planet.symbol + '\uFE0E' }}</span>
+              <span class="zodiac-name">{{ planet.name }}</span>
             </button>
           }
         </div>
@@ -230,27 +282,27 @@ const ZODIAC_SIGNS: ZodiacSign[] = [
       </div>
     </section>
 
-    <!-- ZODIAC REFLECTION DIALOG (Native <dialog> from Figma) -->
+    <!-- ZODIAC & PLANET REFLECTION DIALOG (Native <dialog> from Figma) -->
     <dialog
       #signDialog
       aria-labelledby="dialog-title"
       class="sign-dialog"
-      (close)="selectedSign.set(null)"
+      (close)="selectedItem.set(null)"
       (click)="onDialogBackdropClick($event)"
     >
-      @if (selectedSign(); as sign) {
+      @if (selectedItem(); as item) {
         <div class="sign-dialog__body">
           <button type="button" class="dialog-close" aria-label="Close details" (click)="closeDialog()">
             &times;
           </button>
-          <p class="eyebrow">The zodiac</p>
+          <p class="eyebrow">{{ item.eyebrow }}</p>
           <h2 id="dialog-title" class="dialog-title">
-            <span class="dialog-symbol" aria-hidden="true">{{ sign.symbol + '\uFE0E' }}</span>
-            {{ sign.name }}
+            <span class="dialog-symbol" aria-hidden="true">{{ item.symbol + '\uFE0E' }}</span>
+            {{ item.name }}
           </h2>
-          <p class="dialog-meta">{{ sign.dates }} &middot; {{ sign.element }} &middot; {{ sign.modality }}</p>
+          <p class="dialog-meta">{{ item.meta }}</p>
           <h3 class="dialog-sub">A moment to reflect</h3>
-          <p class="dialog-prompt">{{ sign.prompt }}</p>
+          <p class="dialog-prompt">{{ item.prompt }}</p>
         </div>
       }
     </dialog>
@@ -371,6 +423,22 @@ const ZODIAC_SIGNS: ZodiacSign[] = [
     @media (min-width: 1200px) {
       .zodiac-grid {
         grid-template-columns: repeat(12, 1fr);
+      }
+    }
+    .planets-grid {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .planets-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .planets-grid {
+        grid-template-columns: repeat(9, 1fr);
       }
     }
     .zodiac-btn {
@@ -754,6 +822,7 @@ export class HomeComponent implements OnInit {
 
   readonly skyPlate = HOME_ASSETS.skyPlate;
   readonly signs = ZODIAC_SIGNS;
+  readonly planets = PLANETS;
 
   readonly filterTabs: { key: FeedFilter; label: string }[] = [
     { key: 'ALL', label: 'All Posts' },
@@ -764,7 +833,7 @@ export class HomeComponent implements OnInit {
   ];
 
   readonly activeFilter = signal<FeedFilter>('ALL');
-  readonly selectedSign = signal<ZodiacSign | null>(null);
+  readonly selectedItem = signal<CelestialDialogItem | null>(null);
   readonly articles = signal<ArticleSummary[]>([]);
   readonly previewRefs = signal<Reference[]>([]);
   readonly sky = signal<SkySnapshot | null>(null);
@@ -794,7 +863,27 @@ export class HomeComponent implements OnInit {
   }
 
   openSign(sign: ZodiacSign): void {
-    this.selectedSign.set(sign);
+    this.openDialogItem({
+      eyebrow: 'The zodiac',
+      symbol: sign.symbol,
+      name: sign.name,
+      meta: `${sign.dates} · ${sign.element} · ${sign.modality}`,
+      prompt: sign.prompt,
+    });
+  }
+
+  openPlanet(planet: Planet): void {
+    this.openDialogItem({
+      eyebrow: 'The nine grahas',
+      symbol: planet.symbol,
+      name: planet.name,
+      meta: `${planet.vedicName} · ${planet.domain}`,
+      prompt: planet.prompt,
+    });
+  }
+
+  private openDialogItem(item: CelestialDialogItem): void {
+    this.selectedItem.set(item);
     setTimeout(() => {
       const el = this.signDialog?.nativeElement;
       if (el && !el.open) {

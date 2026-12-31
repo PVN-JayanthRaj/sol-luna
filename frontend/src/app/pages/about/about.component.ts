@@ -49,6 +49,31 @@ import { ABOUT_ASSETS } from './about.assets';
         </div>
       </div>
 
+      <div class="credits-section">
+        <h2>Credits</h2>
+        <div class="credits-grid">
+          <div class="credit-card">
+            <p class="credit-role">Blog Owner</p>
+            <h3>Author &amp; Astrologer</h3>
+            <p class="credit-bio">
+              Classical Vedic and Western astrology researcher curating source-backed essays and sky notes for Sol &amp; Luna.
+            </p>
+          </div>
+
+          <div class="credit-card">
+            <p class="credit-role">Application Designer and Developer</p>
+            <h3>PVN Jayanth Raj</h3>
+            <p class="credit-bio">
+              Designed and built the Sol &amp; Luna platform for Astrology.
+            </p>
+            <div class="credit-links">
+              <a href="https://jayanthrajstudio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+              <a href="mailto:jayanth.prata@gmail.com">jayanth.prata&#64;gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="cta-row">
         <a routerLink="/" class="btn btn--dark">Explore the journal</a>
         <a routerLink="/references" class="btn btn--outline">Browse resource library</a>
@@ -140,6 +165,59 @@ import { ABOUT_ASSETS } from './about.assets';
       color: var(--color-muted);
       line-height: 1.55;
     }
+    .credits-section {
+      margin-bottom: 2rem;
+    }
+    .credits-section h2 {
+      margin-bottom: 1rem;
+    }
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+    .credit-card {
+      background: var(--color-paper-soft);
+      border: 1px solid var(--color-line);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .credit-role {
+      margin: 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+    }
+    .credit-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0;
+    }
+    .credit-bio {
+      margin: 0.2rem 0 0;
+      font-size: 0.92rem;
+      color: var(--color-muted);
+      line-height: 1.6;
+    }
+    .credit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      margin-top: 0.65rem;
+    }
+    .credit-links a {
+      font-size: 0.875rem;
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .credit-links a:hover {
+      color: var(--color-muted);
+    }
     .cta-row {
       display: flex;
       gap: 0.85rem;
@@ -150,7 +228,8 @@ import { ABOUT_ASSETS } from './about.assets';
         flex-direction: column;
         text-align: center;
       }
-      .pillars-grid {
+      .pillars-grid,
+      .credits-grid {
         grid-template-columns: 1fr;
       }
     }

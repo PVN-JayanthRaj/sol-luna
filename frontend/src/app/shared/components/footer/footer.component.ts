@@ -23,7 +23,8 @@ import { RouterLink } from '@angular/router';
         </nav>
 
         <p class="footer-meta">
-          For educational and reflective purposes &middot; {{ year }}
+          For educational and reflective purposes &middot; {{ year }} &middot;
+          Built by <a href="https://jayanthrajstudio.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">JR Studio</a>
         </p>
       </div>
     </footer>
@@ -72,6 +73,14 @@ import { RouterLink } from '@angular/router';
     .footer-meta {
       margin: 0;
       font-size: 0.84rem;
+      color: var(--color-muted);
+    }
+    .footer-credit-link {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-credit-link:hover {
       color: var(--color-muted);
     }
   `],
